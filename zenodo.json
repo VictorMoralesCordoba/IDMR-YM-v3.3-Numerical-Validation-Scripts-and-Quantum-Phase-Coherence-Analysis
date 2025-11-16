@@ -1,0 +1,89 @@
+{
+  "title": "IDMR–YM v3.3: Numerical Validation and Quantum Phase Analysis",
+  "creators": [
+    {
+      "name": "Víctor Eduardo Morales Córdova",
+      "affiliation": "Independent Researcher, Universidad Estatal a Distancia (UNED), Costa Rica",
+      "orcid": "https://orcid.org/0009-0000-8787-6141"
+    }
+  ],
+  "description": "This repository contains the IDMR–YM v3.3 model, including Python scripts, output data (figures, CSV, NPZ files), and documentation (LaTeX preprint, README). It provides full reproducibility of numerical simulations, phase and work analysis, convergence tests, and parametric studies. All outputs include execution date and SHA256 hashes for traceability. The project enables exploration of temporal coherence in quantum systems and synthetic IDMR fields.",
+  "license": "CC-BY-NC-ND-4.0",
+  "upload_type": "software",
+  "keywords": [
+    "IDMR",
+    "YM model",
+    "quantum simulation",
+    "numerical validation",
+    "phase coherence",
+    "energy conservation",
+    "parametric robustness"
+  ],
+  "version": "3.3",
+  "publication_date": "2025-11-12",
+  "communities": [
+    { "identifier": "physics" }
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.17288234",
+      "relation": "isSupplementTo",
+      "resource_type": "dataset",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.17573792",
+      "relation": "isSupplementTo",
+      "resource_type": "dataset",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.17573738",
+      "relation": "isSupplementTo",
+      "resource_type": "dataset",
+      "scheme": "doi"
+    }
+  ],
+  "files": [
+    {
+      "path": "simulation/idmr_v3.3_simulation.py",
+      "description": "Main simulation script generating temporal evolution, norm, and CSV data."
+    },
+    {
+      "path": "simulation/idmr_v3.3_phase_work.py",
+      "description": "Computes quantum phase Φ(t) and work W(t), outputs PNG and CSV."
+    },
+    {
+      "path": "simulation/idmr_v3.3_convergence_test.py",
+      "description": "Convergence tests for dt and Nx, outputs CSV and comparative figures."
+    },
+    {
+      "path": "simulation/scan_amplitude.py",
+      "description": "Parametric amplitude scan: ΔE_PTP and dominant frequency analysis."
+    },
+    {
+      "path": "simulation/scan_damping.py",
+      "description": "Damping parameter scan for robustness validation."
+    },
+    {
+      "path": "outputs/",
+      "description": "Folder containing all generated figures (PNG) and CSV/NPZ files for reproducibility."
+    },
+    {
+      "path": "docs/IDMR_YM_v3.3_Preprint.tex",
+      "description": "LaTeX preprint of the IDMR–YM v3.3 model, ready for arXiv/Zenodo submission."
+    },
+    {
+      "path": "docs/README.md",
+      "description": "Project README with usage instructions, dependencies, and project description."
+    },
+    {
+      "path": "metadata/orcid.txt",
+      "description": "File containing the author's ORCID."
+    },
+    {
+      "path": "metadata/zenodo.json",
+      "description": "This metadata file for Zenodo upload."
+    }
+  ]
+}

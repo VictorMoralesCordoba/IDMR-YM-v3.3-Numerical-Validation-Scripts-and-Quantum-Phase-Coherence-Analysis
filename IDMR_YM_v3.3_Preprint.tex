@@ -1,0 +1,205 @@
+\documentclass[twocolumn,aps,prd,nofootinbib,showpacs]{revtex4-2}
+
+% --- Encoding and fonts
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+
+% --- Mathematics and physics
+\usepackage{amsmath,amssymb,graphicx,bm,physics}
+
+% --- Color and hyperlinks
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+% --- Typographical improvements
+\usepackage{microtype}
+
+\begin{document}
+
+\title{IDMR--YM v3.3: Numerical Validation and Quantum Phase Coherence}
+
+\author{Víctor Eduardo Morales Córdoba\thanks{vmorales@uned.cr, ORCID: 0009-0000-8787-6141}}
+\affiliation{Independent Researcher, Universidad Estatal a Distancia (UNED), Costa Rica}
+
+\date{November 13, 2025}
+
+\begin{abstract}
+Development and numerical validation of the IDMR--YM v3.3 framework: scripts, analysis, and phase coherence tracking across multiple validation phases.
+\end{abstract}
+
+\maketitle
+
+% ==========================
+\section{Introduction}
+This work presents the progressive validation of the IDMR--YM v3.3 model through a sequence of numerical tests designed to confirm norm stability, energy conservation, phase coherence, and parametric robustness.
+
+% ==========================
+\section{Simulation and Validation}
+This section summarizes the script-based methodology used throughout the validation phases: generation of test data, norm monitoring with absorbing masks, convergence tests using analytical references, energy/work computation, and phase overlap calculations.
+
+% ==========================
+\section{Initial Results}
+Key outcomes from Phases 1--2 are summarized here: norm conservation for the standard reference, controlled fluctuations for the IDMR run, second-order convergence ($p \approx 2$), and coherent phase evolution under IDMR field modulation.
+
+% ==========================
+\section{Discussion}
+Interpretation of the numerical results and implications for the IDMR modulation framework. Robustness with respect to amplitude and damping variation is discussed. Limitations and the critical damping threshold are highlighted.
+
+% ==========================
+\section{Conclusions}
+Phases 1--3 establish a solid numerical foundation for IDMR--YM v3.3: stable norm behavior, energy/phase consistency, second-order convergence, and parametric robustness. The validated scripts, data and figures are prepared for public release.
+
+% ==========================
+\appendix
+
+\section{Appendix A — Numerical Convergence and Norm Analysis (Phase 1)}
+The tests in Phase 1 validate numerical stability and convergence after the implementation of the absorbing boundary mask.
+
+\subsection{Convergence Test}
+The script \texttt{convergence\_test.py} uses an analytical reference $\psi_{\text{exact}}(x,t)$ and a controlled numerical approximation $\psi_{\text{num}}(x,t)$ to evaluate the convergence order $p$.
+
+\begin{table}[h!]
+\centering
+\caption{Convergence Test Results for IDMR--YM v3.3 (Analytical Reference).}
+\begin{tabular}{cccc}
+\hline
+$N_x$ & $N_t$ & L$_2$ Error & Order $p$ \\
+\hline
+200 & 100 & $3.54 \times 10^{-4}$ & --- \\
+400 & 200 & $8.84 \times 10^{-5}$ & 2.0007 \\
+800 & 400 & $2.21 \times 10^{-5}$ & 1.9984 \\
+1600 & 800 & $5.53 \times 10^{-6}$ & 2.0001 \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.45\textwidth]{outputs/idmr_v3.3_convergence.png}
+\caption{Log--log plot of the L2 error versus spatial resolution $N_x$. The slope ($\approx -2$) confirms second-order convergence.}
+\label{fig:convergence_plot}
+\end{figure}
+
+\subsection{Norm Evolution with Absorbing Layer}
+The mask-corrected norm monitoring (script \texttt{check\_norm\_with\_mask.py}) shows the standard reference norm is conserved, while the IDMR run exhibits controlled fluctuations due to the injected Gaussian noise.
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.45\textwidth]{outputs/idmr_v3.3_norm_masked.png}
+\caption{Time evolution of the norm for Standard (blue) and IDMR (orange) wavefunctions after applying the absorbing mask.}
+\label{fig:norm_masked}
+\end{figure}
+
+% ==========================
+\section{Appendix B — Energy and Phase Coherence Validation (Phase 2)}
+Phase 2 computes total energy and integrated work, and evaluates the relative quantum phase between standard and IDMR runs.
+
+\subsection{Total Energy and Work}
+The script \texttt{compute\_energy\_work.py} computes
+\[
+W(t) = \int_0^t V_{\text{IDMR}}(t') \, dt'
+\]
+and monitors $E_{\text{total}}(t)$.
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.45\textwidth]{outputs/idmr_v3.3_energy_work.png}
+\caption{Temporal evolution of total energy and accumulated work for Standard and IDMR systems.}
+\label{fig:energy_work}
+\end{figure}
+
+\subsection{Quantum Phase Coherence}
+The relative phase is defined as
+\[
+\Phi(t) = \arg \langle \psi_{\text{std}}|\psi_{\text{IDMR}}\rangle.
+\]
+Phase computations are performed by the phase script and saved to CSV.
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.45\textwidth]{outputs/idmr_v3.3_phase.png}
+\caption{Time evolution of the relative quantum phase $\Phi(t)$ between Standard and IDMR wavefunctions.}
+\label{fig:phase_evolution}
+\end{figure}
+
+% ==========================
+\section{Appendix C — Parametric Robustness Analysis (Phase 3)}
+Phase 3 explores amplitude ($A$) and damping ($\alpha$) dependencies.
+
+\subsection{Amplitude Scan}
+\begin{table}[h!]
+\centering
+\caption{Amplitude scan results.}
+\begin{tabular}{ccc}
+\hline
+$A$ & $f_{\text{dom}}$ & $\Delta E_{\text{PTP}}$ \\
+\hline
+4.0 & 1.000 & 7.803 \\
+6.0 & 1.000 & 11.704 \\
+8.0 & 1.000 & 15.606 \\
+10.0 & 1.000 & 19.507 \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.45\textwidth]{outputs/idmr_v3.3_A_scan.png}
+\caption{Amplitude scan: dominant frequency and peak-to-peak energy vs $A$.}
+\label{fig:A_scan}
+\end{figure}
+
+\subsection{Damping Scan}
+\begin{table}[h!]
+\centering
+\caption{Damping scan results.}
+\begin{tabular}{ccc}
+\hline
+$\alpha$ & $f_{\text{dom}}$ & $\Delta E_{\text{PTP}}$ \\
+\hline
+0.020 & 1.000 & 15.841 \\
+0.050 & 1.000 & 15.606 \\
+0.100 & 1.000 & 15.225 \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.45\textwidth]{outputs/idmr_v3.3_alpha_scan.png}
+\caption{Damping scan: dependence of $\Delta E_{\text{PTP}}$ and $f_{\text{dom}}$ on $\alpha$.}
+\label{fig:alpha_scan}
+\end{figure}
+
+\section*{Appendix D — Phase 3 Closure: Robustness Summary}
+The robustness analysis indicates stability across the scanned parameter space, with a critical damping threshold near $\alpha_{\text{crit}} \approx 0.01$ below which high-frequency noise can dominate the dynamics. Phase 3 is thus concluded.
+
+% ==========================
+\section*{License}
+This work is licensed under the \textbf{Creative Commons Attribution--NonCommercial--NoDerivatives 4.0 International (CC BY-NC-ND 4.0)} license. \href{https://creativecommons.org/licenses/by-nc-nd/4.0/}{https://creativecommons.org/licenses/by-nc-nd/4.0}
+
+% ==========================
+\bibliographystyle{unsrt}
+\begin{thebibliography}{99}
+
+\bibitem{IDMRYM} 
+V.~E.~Morales Córdoba, ``IDMR--YM: Quantum Coherent Control via Temporal Modulation,'' Zenodo, 2024. DOI: \href{https://doi.org/10.5281/zenodo.17288234}{10.5281/zenodo.17288234}.
+
+\bibitem{IDMRMIRM} 
+V.~E.~Morales Córdoba, ``IDMR--MIRM: Modulated Interference Resonance Mechanism,'' Zenodo, 2024. DOI: \href{https://doi.org/10.5281/zenodo.17573792}{10.5281/zenodo.17573792}.
+
+\bibitem{IDMRUnified} 
+V.~E.~Morales Córdoba, ``IDMR--Unified: Unified Framework for Synthetic Quantum Coherence,'' Zenodo, 2024. DOI: \href{https://doi.org/10.5281/zenodo.17573738}{10.5281/zenodo.17573738}.
+
+\bibitem{CrankNicolson} 
+J.~Crank and P.~Nicolson, ``A practical method for numerical evaluation of solutions of partial differential equations of the heat-conduction type,'' Proc. Camb. Phil. Soc. \textbf{43}, 50--67 (1947).
+
+\bibitem{Berenger} 
+J.~P.~Berenger, ``A perfectly matched layer for the absorption of electromagnetic waves,'' J. Comput. Phys. \textbf{114}, 185--200 (1994).
+
+\bibitem{PhaseCoherence} 
+I.~Bloch, J.~Dalibard, and W.~Zwerger, ``Many-body physics with ultracold gases,'' Rev. Mod. Phys. \textbf{80}, 885--964 (2008).
+
+\end{thebibliography}
+
+\end{document}

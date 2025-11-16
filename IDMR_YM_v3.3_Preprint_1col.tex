@@ -1,0 +1,115 @@
+\documentclass[onecolumn,aps,prd,nofootinbib,showpacs]{revtex4-2}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,graphicx,bm,physics}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\begin{document}
+
+\title{IDMR--YM v3.3: Numerical Validation and Quantum Phase Coherence}
+
+\author{Víctor Eduardo Morales Córdoba\thanks{ORCID: 0009-0000-8787-6141}}
+\affiliation{Independent Researcher, Universidad Estatal a Distancia (UNED), Costa Rica}
+\email{vmorales@uned.cr}
+
+\date{\today}
+
+\begin{abstract}
+Development and numerical validation of the IDMR--YM v3.3 framework:
+scripts, analysis, and phase coherence tracking across multiple validation phases.
+\end{abstract}
+
+\maketitle
+
+\tableofcontents
+
+\section{Introduction}
+This work presents the progressive validation of the IDMR--YM v3.3 model
+through a sequence of numerical tests designed to confirm norm stability,
+energy conservation, phase coherence, and parametric robustness.
+
+\section{Simulation and Validation}
+Detailed description of the methodology: test data generation, norm
+monitoring with absorbing masks, convergence tests using analytical
+references, energy/work computation, FFT analysis, and phase overlap.
+
+\section{Initial Results}
+Presentation of initial figures and CSV outputs: norm evolution,
+convergence curves, energy/work traces, and phase evolution.
+
+\section{Discussion}
+Interpretation of numerical outcomes, physical implications for IDMR,
+and sensitivity to parameters. Notes on the critical damping threshold.
+
+\section{Conclusions}
+Summary of findings: second-order convergence, energy and phase
+consistency, and parametric robustness. Next steps for multi-field coupling.
+
+\appendix
+
+\section{Appendix A — Numerical Convergence and Norm Analysis (Phase 1)}
+The Phase 1 tests and results (tables and figures) validate numerical stability.
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.7\textwidth]{outputs/idmr_v3.3_convergence.png}
+    \caption{Convergence test (larger figure for review).}
+\end{figure}
+
+\section{Appendix B — Energy and Phase Coherence Validation (Phase 2)}
+Phase 2 results: energy/work and phase evolution.
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.7\textwidth]{outputs/idmr_v3.3_energy_work.png}
+    \caption{Energy and accumulated work (larger figure for review).}
+\end{figure}
+
+\section{Appendix C — Parametric Robustness Analysis (Phase 3)}
+Amplitude and damping scans (tables and figures).
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.7\textwidth]{outputs/idmr_v3.3_A_scan.png}
+    \caption{Amplitude scan (review-sized).}
+\end{figure}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.7\textwidth]{outputs/idmr_v3.3_alpha_scan.png}
+    \caption{Damping scan (review-sized).}
+\end{figure}
+
+\section*{Appendix D — Phase 3 Closure: Robustness Summary}
+The robustness analysis indicates stability across the scanned parameter space,
+with a critical damping threshold near $\alpha_{\mathrm{crit}}\approx 0.01$.
+Phase 3 is thus closed.
+
+\section*{License}
+This work is licensed under the \textbf{Creative Commons Attribution--NonCommercial--NoDerivatives 4.0 International (CC BY-NC-ND 4.0)}
+license. \href{https://creativecommons.org/licenses/by-nc-nd/4.0/}{https://creativecommons.org/licenses/by-nc-nd/4.0/}
+
+\bibliographystyle{unsrt}
+\begin{thebibliography}{99}
+
+\bibitem{IDMRYM}
+V.~E.~Morales Córdoba, ``IDMR--YM: Quantum Coherent Control via Temporal Modulation,'' Zenodo, 2024. DOI: \href{https://doi.org/10.5281/zenodo.17288234}{10.5281/zenodo.17288234}.
+
+\bibitem{IDMRMIRM}
+V.~E.~Morales Córdoba, ``IDMR--MIRM: Modulated Interference Resonance Mechanism,'' Zenodo, 2024. DOI: \href{https://doi.org/10.5281/zenodo.17573792}{10.5281/zenodo.17573792}.
+
+\bibitem{IDMRUnified}
+V.~E.~Morales Córdoba, ``IDMR--Unified: Unified Framework for Synthetic Quantum Coherence,'' Zenodo, 2024. DOI: \href{https://doi.org/10.5281/zenodo.17573738}{10.5281/zenodo.17573738}.
+
+\bibitem{CrankNicolson}
+J.~Crank and P.~Nicolson, Proc. Camb. Phil. Soc. \textbf{43}, 50--67 (1947).
+
+\bibitem{Berenger}
+J.~P.~Berenger, J. Comput. Phys. \textbf{114}, 185--200 (1994).
+
+\bibitem{PhaseCoherence}
+I.~Bloch, J.~Dalibard, and W.~Zwerger, Rev. Mod. Phys. \textbf{80}, 885--964 (2008).
+
+\end{thebibliography}
+
+\end{document}
